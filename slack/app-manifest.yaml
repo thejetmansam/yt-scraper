@@ -1,0 +1,55 @@
+display_information:
+  name: Thumbly Studio
+  description: AI YouTube thumbnail generator. Paste a URL, get 4 polished click-winning thumbnails in minutes.
+  background_color: "#0a0a0a"
+
+features:
+  bot_user:
+    display_name: Thumbly
+    always_online: true
+
+  slash_commands:
+    - command: /thumb
+      url: https://aprendamesmo.app.n8n.cloud/webhook/thumbly-generate
+      description: Generate thumbnails for a YouTube URL
+      usage_hint: "<youtube-url> [--face <name>] [--count 4|6|12] [--fast]"
+      should_escape: false
+
+    - command: /face-add
+      url: https://aprendamesmo.app.n8n.cloud/webhook/thumbly-face-add
+      description: Register a face via PuLID (zero-shot, 1 selfie)
+      usage_hint: "<name> <drive-photo-url>"
+      should_escape: false
+
+    - command: /face-train
+      url: https://aprendamesmo.app.n8n.cloud/webhook/thumbly-face-train
+      description: Train a Flux LoRA on a person (20-40 selfies in a Drive folder)
+      usage_hint: "<name> <drive-folder-url>"
+      should_escape: false
+
+    - command: /niche-add
+      url: https://aprendamesmo.app.n8n.cloud/webhook/thumbly-niche-add
+      description: Register a niche for weekly reference scraping
+      usage_hint: "<niche-keywords-in-quotes>"
+      should_escape: false
+
+oauth_config:
+  scopes:
+    bot:
+      - chat:write
+      - chat:write.public
+      - commands
+      - files:read
+      - users:read
+      - im:history
+      - im:write
+      - channels:history
+      - groups:history
+
+settings:
+  interactivity:
+    is_enabled: true
+    request_url: https://aprendamesmo.app.n8n.cloud/webhook/thumbly-buttons
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false

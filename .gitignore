@@ -1,0 +1,43 @@
+# Secrets / credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+
+# n8n local exports (shouldn't contain secrets, but be safe)
+*.credentials.json
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Editors
+.vscode/
+.idea/
+*.code-workspace
+
+# Node (future tooling)
+node_modules/
+dist/
+build/
+.next/
+
+# Python (code/ helper scripts when added)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Logs
+*.log
+logs/
+
+# Local temp
+tmp/
+scratch/
+*.bak
